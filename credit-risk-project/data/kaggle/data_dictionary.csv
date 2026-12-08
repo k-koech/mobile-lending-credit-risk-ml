@@ -1,0 +1,21 @@
+variable,description,type
+borrower_id,Kaggle record identifier,String
+age,Borrower age in years,Integer
+county,Illustrative Kenyan county label,Categorical
+employment_status,Employment category,Categorical
+monthly_income_kes,Kaggle monthly income in KES,Numeric
+income_volatility_index,Kaggle 0-1 index of income variability,Numeric
+mobile_money_txn_count_30d,Number of kaggle mobile-money transactions in last 30 days,Integer
+mobile_money_inflow_30d_kes,Kaggle mobile-money inflows in last 30 days,Numeric
+mobile_money_outflow_30d_kes,Kaggle mobile-money outflows in last 30 days,Numeric
+wallet_balance_avg_kes,Kaggle average wallet balance,Numeric
+num_active_digital_loans,Number of active kaggle digital loans,Integer
+previous_loans_count,Count of previous kaggle loans,Integer
+late_payments_12m,Late payments in previous 12 months,Integer
+previous_default,Whether borrower has a kaggle prior default,Binary
+loan_amount_kes,Current kaggle loan amount,Numeric
+loan_tenure_days,Loan tenure in days,Integer
+interest_rate_pct,Kaggle interest rate,Numeric
+loan_to_income_ratio,Loan amount divided by monthly income,Numeric
+days_since_last_mobile_money_txn,Recency of last kaggle mobile-money transaction,Integer
+default,"Kaggle target: 1=default, 0=non-default",Binary

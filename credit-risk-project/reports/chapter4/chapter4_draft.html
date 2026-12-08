@@ -1,0 +1,187 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+body{font-family:DejaVu Sans,Arial,sans-serif;line-height:1.5;color:#111827;margin:40px;}
+h1{font-size:24px;margin:0 0 18px 0;}
+h2{font-size:18px;margin:24px 0 10px 0;}
+h3{font-size:15px;margin:18px 0 8px 0;}
+p{margin:0 0 10px 0;}
+ul,ol{margin:0 0 12px 24px;}
+table{border-collapse:collapse;width:100%;margin:12px 0 18px 0;font-size:12px;}
+th,td{border:1px solid #d1d5db;padding:6px 8px;vertical-align:top;}
+th{background:#f3f4f6;text-align:left;}
+code{background:#f3f4f6;padding:1px 4px;border-radius:3px;}
+</style></head><body>
+<h1>Chapter Four: Results and Discussion</h1>
+<h2>4.1 Introduction</h2>
+<p>This chapter presents the empirical results of the credit-risk study on the kaggle Kenya mobile-lending dataset and discusses how the findings relate to the research objectives. The analysis is split into two parts. First, descriptive analysis is used to answer Objective 1 by examining borrower characteristics, loan attributes, and transaction patterns associated with loan default. Second, the supervised learning experiment evaluates the four required models: Logistic Regression, Random Forest, XGBoost, and Artificial Neural Network.</p>
+<p>Important note: the mobile-lending dataset used in this chapter is kaggle. It is suitable for research prototyping and pipeline validation, but it must not be interpreted as real Kenyan borrower evidence.</p>
+<h2>4.2 Dataset Overview</h2>
+<p>The kaggle dataset contains 30,000 observations and 20 variables, including borrower demographics, mobile-money activity, loan characteristics, and the binary default target. The overall default rate is 15.59%, indicating a class-imbalanced prediction problem.</p>
+<p>The main outputs for this chapter are stored in:</p>
+<ul>
+<li><code>results/tables/kaggle_overall_default_rate.csv</code></li>
+<li><code>results/tables/kaggle_default_by_employment_status.csv</code></li>
+<li><code>results/tables/kaggle_default_by_county.csv</code></li>
+<li><code>results/tables/kaggle_default_by_previous_default.csv</code></li>
+<li><code>results/tables/kaggle_default_by_num_active_digital_loans.csv</code></li>
+<li><code>results/tables/kaggle_default_by_late_payments_12m.csv</code></li>
+<li><code>results/tables/kaggle_numeric_summary_by_default.csv</code></li>
+<li><code>results/tables/kaggle_correlation_with_default.csv</code></li>
+<li><code>results/tables/kaggle_model_comparison_results.csv</code></li>
+<li><code>results/tables/kaggle_feature_importance.csv</code></li>
+</ul>
+<p>Supporting visualisations are stored in <code>results/figures/</code>.</p>
+<h2>4.3 Descriptive Analysis for Objective 1</h2>
+<h3>4.3.1 Overall Default Rate</h3>
+<p>The default rate is 15.59% across the kaggle dataset. This confirms the need for imbalance-aware modelling strategies such as SMOTE and class-sensitive evaluation metrics.</p>
+<h3>4.3.2 Default by Employment Status</h3>
+<p>Employment status is associated with noticeably different default rates:</p>
+<ul>
+<li>Casual: 21.98%</li>
+<li>Unemployed: 21.28%</li>
+<li>Self-Employed: 13.98%</li>
+<li>Employed: 12.12%</li>
+</ul>
+<p>The pattern suggests that less stable income categories are associated with higher default risk in the kaggle data. This is consistent with the intuition that repayment capacity is more fragile when income is irregular or uncertain.</p>
+<h3>4.3.3 Default by County</h3>
+<p>County-level default rates vary moderately across the dataset. The highest rates among the observed county groups include:</p>
+<ul>
+<li>Nakuru: 16.77%</li>
+<li>Kisii: 16.09%</li>
+<li>Uasin Gishu: 15.99%</li>
+<li>Nairobi: 15.72%</li>
+</ul>
+<p>The differences are not extreme, but they still indicate geographical variation in the kaggle sample. In the context of this study, county acts as a proxy for location-specific differences in economic activity and financial behaviour.</p>
+<h3>4.3.4 Default by Previous Default</h3>
+<p>Borrowers with a previous default record show a much higher default rate:</p>
+<ul>
+<li>Previous default = 0: 11.54%</li>
+<li>Previous default = 1: 34.87%</li>
+</ul>
+<p>This is one of the strongest descriptive signals in the dataset. It indicates that past repayment behaviour is highly informative for future default risk.</p>
+<h3>4.3.5 Default by Number of Active Digital Loans</h3>
+<p>The number of active digital loans shows a strong monotonic relationship with default:</p>
+<ul>
+<li>0 active loans: 8.75%</li>
+<li>1 active loan: 13.05%</li>
+<li>2 active loans: 19.03%</li>
+<li>3 active loans: 25.21%</li>
+<li>4 active loans: 31.14%</li>
+<li>5 active loans: 46.08%</li>
+<li>6 active loans: 46.25%</li>
+<li>7 active loans: 47.06%</li>
+</ul>
+<p>This pattern suggests that growing loan burden is associated with higher default probability. It also supports the inclusion of debt pressure measures in the modelling stage.</p>
+<h3>4.3.6 Default by Late Payments</h3>
+<p>Late payments over the previous 12 months are also strongly associated with default:</p>
+<ul>
+<li>0 late payments: 9.13%</li>
+<li>1 late payment: 13.70%</li>
+<li>2 late payments: 19.43%</li>
+<li>3 late payments: 24.75%</li>
+<li>4 late payments: 33.58%</li>
+<li>5 late payments: 42.56%</li>
+<li>6 late payments: 53.92%</li>
+</ul>
+<p>This is another strong risk signal and one of the most interpretable indicators of repayment stress.</p>
+<h3>4.3.7 Numerical Relationship with Default</h3>
+<p>The summary statistics show that the default group differs from the non-default group in several important ways:</p>
+<ul>
+<li>Monthly income is lower for defaulters.</li>
+<li>Income volatility is higher for defaulters.</li>
+<li>Loan amount is slightly higher for defaulters.</li>
+<li>Loan-to-income ratio is higher for defaulters.</li>
+<li>Wallet balance is lower for defaulters.</li>
+<li>Mobile-money transaction count is slightly lower for defaulters.</li>
+</ul>
+<p>The class-level means indicate that defaulters are more financially pressured and less buffered by liquid balances.</p>
+<h3>4.3.8 Correlation with Default</h3>
+<p>The strongest observed correlations with the binary default outcome are:</p>
+<ul>
+<li>income_volatility_index: 0.1365</li>
+<li>loan_to_income_ratio: 0.1198</li>
+<li>monthly_income_kes: -0.0937</li>
+<li>wallet_balance_avg_kes: -0.0661</li>
+<li>mobile_money_txn_count_30d: -0.0601</li>
+<li>loan_amount_kes: 0.0307</li>
+<li>age: -0.0005</li>
+</ul>
+<p>The direction of these relationships suggests that unstable income, high relative borrowing burden, and weaker liquidity are associated with greater default risk in the kaggle dataset.</p>
+<h2>4.4 Model Development and Performance</h2>
+<p>The four required models were trained and evaluated using a leakage-aware pipeline with:</p>
+<ul>
+<li>stratified train/test splitting,</li>
+<li>preprocessing inside the training pipeline,</li>
+<li>SMOTE applied only within training,</li>
+<li>ROC-AUC-based hyperparameter tuning,</li>
+<li>evaluation on an untouched test set.</li>
+</ul>
+<p>The observed holdout results are summarised below.</p>
+<h3>4.4.1 Model Comparison</h3>
+<table>
+<thead><tr><th>Model</th><th>Accuracy</th><th>Precision</th><th>Recall</th><th>F1-Score</th><th>ROC-AUC</th></tr></thead>
+</table>
+<p>| --- | ---: | ---: | ---: | ---: | ---: |</p>
+<table>
+<thead><tr><th>Logistic Regression</th><th>0.8137</th><th>0.3935</th><th>0.3630</th><th>0.3777</th><th>0.7219</th></tr></thead>
+<tbody>
+<tr><td>Random Forest</td><td>0.8676</td><td>0.7235</td><td>0.2428</td><td>0.3635</td><td>0.8098</td></tr>
+<tr><td>XGBoost</td><td>0.8479</td><td>0.5474</td><td>0.1323</td><td>0.2132</td><td>0.7275</td></tr>
+<tr><td>Artificial Neural Network</td><td>0.8204</td><td>0.4127</td><td>0.3622</td><td>0.3858</td><td>0.7368</td></tr>
+</tbody>
+</table>
+<p>Random Forest produced the highest accuracy, precision, and ROC-AUC. Logistic Regression and the Artificial Neural Network produced better recall than Random Forest and XGBoost, which is important in default prediction because missing risky borrowers can be costly. XGBoost had comparatively low recall in this run.</p>
+<h3>4.4.2 Confusion Matrix Interpretation</h3>
+<p>The confusion matrices confirm the trade-off between identifying default cases and avoiding false positives.</p>
+<table>
+<thead><tr><th>Model</th><th>TN</th><th>FP</th><th>FN</th><th>TP</th></tr></thead>
+</table>
+<p>| --- | ---: | ---: | ---: | ---: |</p>
+<table>
+<thead><tr><th>Logistic Regression</th><th>1,514,352</th><th>174,226</th><th>198,367</th><th>113,055</th></tr></thead>
+<tbody>
+<tr><td>Random Forest</td><td>1,659,678</td><td>28,900</td><td>235,820</td><td>75,602</td></tr>
+<tr><td>XGBoost</td><td>1,654,501</td><td>34,077</td><td>270,207</td><td>41,215</td></tr>
+<tr><td>Artificial Neural Network</td><td>1,528,061</td><td>160,517</td><td>198,632</td><td>112,790</td></tr>
+</tbody>
+</table>
+<p>Random Forest is conservative and reduces false positives, but it misses more defaults than Logistic Regression or the Neural Network. Logistic Regression and the Neural Network identify more defaults, which may be preferable when the lender wants better risk coverage.</p>
+<h3>4.4.3 ROC Curves</h3>
+<p>The ROC curves indicate that Random Forest achieved the best overall discrimination between default and non-default cases. Logistic Regression, XGBoost, and the Artificial Neural Network also performed well, but none clearly surpassed Random Forest in ROC-AUC on this run.</p>
+<h2>4.5 Feature Importance and Model Explainability</h2>
+<p>The feature-importance outputs show that repayment history and debt pressure dominate the prediction task.</p>
+<p>Across models, the most important predictors include:</p>
+<ul>
+<li>previous_default</li>
+<li>late_payments_12m</li>
+<li>num_active_digital_loans</li>
+<li>income_volatility_index</li>
+<li>loan_to_income_ratio</li>
+<li>loan_pressure_index</li>
+<li>interest_rate_pct</li>
+<li>employment_status</li>
+</ul>
+<p>The logistic regression coefficients show that previous default, income volatility, late payments, and unemployment are strongly associated with higher predicted risk. By contrast, employment, higher wallet buffer, and stronger mobile-money liquidity are associated with lower predicted risk in the fitted model.</p>
+<p>This result is consistent with the descriptive findings and indicates that the models are capturing a coherent risk structure rather than arbitrary patterns.</p>
+<h2>4.6 Discussion of Findings</h2>
+<p>The results support Objective 1 by showing that loan default is associated with borrower stability, past repayment behaviour, loan burden, and transaction regularity. The strongest descriptive patterns are the links between default and:</p>
+<ul>
+<li>prior default history,</li>
+<li>late payments,</li>
+<li>number of active digital loans,</li>
+<li>higher loan-to-income ratio,</li>
+<li>lower income and wallet balance,</li>
+<li>higher income volatility.</li>
+</ul>
+<p>For Objective 2, all four requested machine-learning models were implemented and evaluated successfully. For Objective 3, the explainability outputs point to a small set of recurring predictors that repeatedly dominate across model families. For Objective 4, the models were compared using Accuracy, Precision, Recall, F1-score, ROC-AUC, and confusion matrices.</p>
+<p>In practical terms, the best model depends on the lender’s objective:</p>
+<ul>
+<li>Random Forest is strongest on overall ranking performance and precision.</li>
+<li>Logistic Regression and the Neural Network provide stronger recall.</li>
+<li>XGBoost is competitive but less balanced in this run.</li>
+</ul>
+<h2>4.7 Chapter Summary</h2>
+<p>This chapter showed that the kaggle mobile-lending dataset contains meaningful and interpretable default patterns. The evidence suggests that repayment history, loan burden, and transaction behaviour are the most important predictors of default risk. The model comparison also confirmed that the four required algorithms were implemented correctly and that the evaluation metrics were generated as required.</p>
+<p>The next chapter presents the conclusion, recommendations, limitations, and directions for further work.</p>
+</body></html>

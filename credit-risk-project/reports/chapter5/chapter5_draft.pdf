@@ -1,0 +1,330 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R 7 0 R 9 0 R] /Count 3 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Length 3015 >>
+stream
+BT
+/F1 10 Tf
+50 791.89 Td
+(CHAPTER FIVE: CONCLUSION AND RECOMMENDATIONS) Tj
+T*
+T*
+T*
+(5.1 INTRODUCTION) Tj
+T*
+T*
+T*
+(This chapter summarises the findings of the study, states the conclusions drawn from the) Tj
+T*
+(results, and presents recommendations for future work. The chapter is based on the synthetic) Tj
+T*
+(Kenya mobile-lending dataset and the model evaluation outputs generated in the project.) Tj
+T*
+T*
+(Important note: the synthetic dataset used in this project is intended only for research) Tj
+T*
+(prototyping, model development, and thesis demonstration. It must not be interpreted as) Tj
+T*
+(empirical evidence about actual Kenyan borrowers.) Tj
+T*
+T*
+(5.2 SUMMARY OF FINDINGS) Tj
+T*
+T*
+T*
+(The study set out to meet four specific objectives:) Tj
+T*
+T*
+(1. Analyse borrower characteristics, loan attributes, and transaction patterns associated with) Tj
+T*
+(loan default.) Tj
+T*
+(2. Develop machine-learning models for predicting loan default.) Tj
+T*
+(3. Identify and evaluate the most significant factors influencing loan default.) Tj
+T*
+(4. Validate and compare Logistic Regression, Random Forest, XGBoost, and Artificial Neural) Tj
+T*
+(Network models.) Tj
+T*
+T*
+(The results show that the synthetic dataset contains clear and consistent default patterns.) Tj
+T*
+(Borrowers with previous defaults, higher late-payment counts, more active digital loans, higher) Tj
+T*
+(income volatility, and higher loan-to-income ratios are more likely to default. Borrowers with) Tj
+T*
+(lower income and lower wallet balances also show higher risk.) Tj
+T*
+T*
+(The descriptive analysis for Objective 1 was especially strong. The default rate was higher) Tj
+T*
+(among Casual and Unemployed borrowers than among Employed borrowers. Default probability also) Tj
+T*
+(rose sharply as the number of active digital loans increased and as late payments accumulated.) Tj
+T*
+T*
+(The modelling results show that all four required algorithms were successfully trained and) Tj
+T*
+(evaluated. Random Forest achieved the strongest overall ROC-AUC and accuracy, while Logistic) Tj
+T*
+(Regression and the Artificial Neural Network produced better recall. XGBoost was competitive) Tj
+T*
+(but underperformed on recall in this run.) Tj
+T*
+T*
+(5.3 CONCLUSIONS) Tj
+T*
+T*
+T*
+(5.3.1 Conclusion on Objective 1) Tj
+T*
+T*
+(The synthetic mobile-lending data suggests that loan default is associated with borrower) Tj
+T*
+(stability, repayment history, borrowing pressure, and transaction behaviour. In particular,) Tj
+T*
+(previous default status, late payments, active loan burden, and income volatility are important) Tj
+T*
+(risk indicators.) Tj
+T*
+T*
+(5.3.2 Conclusion on Objective 2) Tj
+T*
+T*
+(The project successfully developed the required machine-learning models:) Tj
+T*
+(? Logistic Regression) Tj
+T*
+(? Random Forest) Tj
+T*
+(? XGBoost) Tj
+T*
+(? Artificial Neural Network) Tj
+T*
+T*
+(The models were implemented in a leakage-aware pipeline with stratified splitting,) Tj
+T*
+(preprocessing, and SMOTE inside the training flow only.) Tj
+T*
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R >> >> /Contents 4 0 R >>
+endobj
+6 0 obj
+<< /Length 2926 >>
+stream
+BT
+/F1 10 Tf
+50 791.89 Td
+(5.3.3 Conclusion on Objective 3) Tj
+T*
+T*
+(The most influential predictors were consistent across the fitted models. The strongest) Tj
+T*
+(recurring drivers were:) Tj
+T*
+(? previous_default) Tj
+T*
+(? late_payments_12m) Tj
+T*
+(? num_active_digital_loans) Tj
+T*
+(? income_volatility_index) Tj
+T*
+(? loan_to_income_ratio) Tj
+T*
+(? loan_pressure_index) Tj
+T*
+(? interest_rate_pct) Tj
+T*
+(? employment_status) Tj
+T*
+T*
+(These predictors are useful because they align with sensible credit-risk intuition and are also) Tj
+T*
+(interpretable enough to support practical decision-making.) Tj
+T*
+T*
+(5.3.4 Conclusion on Objective 4) Tj
+T*
+T*
+(The four models were successfully compared using Accuracy, Precision, Recall, F1-score,) Tj
+T*
+(ROC-AUC, and confusion matrices. The comparison shows that no single model dominates every) Tj
+T*
+(metric. Random Forest performed best on ROC-AUC and precision, while Logistic Regression and) Tj
+T*
+(the Neural Network offered a stronger balance of recall and F1-score.) Tj
+T*
+T*
+(5.4 PRACTICAL IMPLICATIONS) Tj
+T*
+T*
+T*
+(The findings suggest that mobile-lending platforms can improve credit-risk decisions by giving) Tj
+T*
+(attention to repayment history, loan pressure, and transactional behaviour rather than relying) Tj
+T*
+(only on one or two borrower attributes.) Tj
+T*
+T*
+(The results also show that model choice should depend on business priority:) Tj
+T*
+(? If the lender wants stronger ranking and fewer false positives, Random Forest is attractive.) Tj
+T*
+(? If the lender wants better recall of risky borrowers, Logistic Regression or the Neural) Tj
+T*
+(Network may be preferable.) Tj
+T*
+(? If interpretability is a priority, Logistic Regression offers the clearest explanation of the) Tj
+T*
+(main risk drivers.) Tj
+T*
+T*
+(5.5 LIMITATIONS) Tj
+T*
+T*
+T*
+(This study has several limitations.) Tj
+T*
+T*
+(First, the Kenya-oriented mobile-lending dataset is synthetic. It is useful for prototyping and) Tj
+T*
+(thesis development, but it does not represent actual lender records or actual Kenyan borrower) Tj
+T*
+(behaviour.) Tj
+T*
+T*
+(Second, the large-data experiment was made computationally practical through stratified) Tj
+T*
+(sampling for tuning and final fitting. This keeps the workflow manageable, but it is not the) Tj
+T*
+(same as training every model on all 10 million rows in memory.) Tj
+T*
+T*
+(Third, the project focuses on classification performance rather than calibration, threshold) Tj
+T*
+(optimisation, or fairness audits. Those would be useful in a live credit-decision environment.) Tj
+T*
+T*
+(Fourth, the benchmark UCI dataset is kept separate from the synthetic Kenya-oriented) Tj
+T*
+(experiment. This separation is correct methodologically, but it means the two datasets should) Tj
+T*
+(not be merged or interpreted as one population.) Tj
+T*
+T*
+(5.6 RECOMMENDATIONS) Tj
+T*
+T*
+T*
+(Based on the results, the following recommendations are made:) Tj
+ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R >> >> /Contents 6 0 R >>
+endobj
+8 0 obj
+<< /Length 2018 >>
+stream
+BT
+/F1 10 Tf
+50 791.89 Td
+T*
+(1. Use repayment history, loan pressure, and transaction patterns as key risk signals in the) Tj
+T*
+(credit-risk workflow.) Tj
+T*
+(2. Keep leakage-safe training practices, especially train/test splitting before SMOTE and) Tj
+T*
+(preprocessing.) Tj
+T*
+(3. Use interpretable models such as Logistic Regression when explainability matters, and) Tj
+T*
+(ensemble models such as Random Forest when discriminative performance is the priority.) Tj
+T*
+(4. Apply threshold tuning and probability calibration before using the model in a real lending) Tj
+T*
+(decision workflow.) Tj
+T*
+(5. Validate any future real-world deployment with lender-specific data, because synthetic) Tj
+T*
+(results should not be used to justify operational decisions on actual borrowers.) Tj
+T*
+T*
+(5.7 FUTURE WORK) Tj
+T*
+T*
+T*
+(Future research should extend this project in several directions:) Tj
+T*
+T*
+(? test the workflow on proprietary lender data if it becomes available,) Tj
+T*
+(? evaluate calibration and threshold selection,) Tj
+T*
+(? add fairness and bias checks,) Tj
+T*
+(? compare the synthetic Kenya-oriented experiment with the separate UCI benchmark experiment in) Tj
+T*
+(a controlled reporting structure,) Tj
+T*
+(? explore additional explainability methods such as SHAP,) Tj
+T*
+(? investigate incremental or streaming training methods for larger production-scale datasets.) Tj
+T*
+T*
+(5.8 FINAL REMARKS) Tj
+T*
+T*
+T*
+(This study demonstrates that machine learning can be used to build a coherent credit-risk) Tj
+T*
+(modelling workflow for mobile lending research. The project meets the stated objectives at the) Tj
+T*
+(prototype and thesis level, and it now has the core outputs required for presentation:) Tj
+T*
+(descriptive analysis, model comparison, confusion matrices, ROC curves, and explainability) Tj
+T*
+(results.) Tj
+T*
+T*
+(For operational deployment in a real lending environment, however, further validation,) Tj
+T*
+(calibration, governance, and data protection work would still be necessary.) Tj
+ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R >> >> /Contents 8 0 R >>
+endobj
+xref
+0 10
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000133 00000 n 
+0000000203 00000 n 
+0000003270 00000 n 
+0000003402 00000 n 
+0000006380 00000 n 
+0000006512 00000 n 
+0000008582 00000 n 
+trailer
+<< /Size 10 /Root 1 0 R >>
+startxref
+8714
+%%EOF

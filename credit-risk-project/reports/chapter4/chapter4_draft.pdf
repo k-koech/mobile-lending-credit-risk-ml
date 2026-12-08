@@ -1,0 +1,515 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R 7 0 R 9 0 R 11 0 R 13 0 R] /Count 5 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Length 2891 >>
+stream
+BT
+/F1 10 Tf
+50 791.89 Td
+(CHAPTER FOUR: RESULTS AND DISCUSSION) Tj
+T*
+T*
+T*
+(4.1 INTRODUCTION) Tj
+T*
+T*
+T*
+(This chapter presents the empirical results of the credit-risk study on the synthetic Kenya) Tj
+T*
+(mobile-lending dataset and discusses how the findings relate to the research objectives. The) Tj
+T*
+(analysis is split into two parts. First, descriptive analysis is used to answer Objective 1 by) Tj
+T*
+(examining borrower characteristics, loan attributes, and transaction patterns associated with) Tj
+T*
+(loan default. Second, the supervised learning experiment evaluates the four required models:) Tj
+T*
+(Logistic Regression, Random Forest, XGBoost, and Artificial Neural Network.) Tj
+T*
+T*
+(Important note: the mobile-lending dataset used in this chapter is synthetic. It is suitable) Tj
+T*
+(for research prototyping and pipeline validation, but it must not be interpreted as real Kenyan) Tj
+T*
+(borrower evidence.) Tj
+T*
+T*
+(4.2 DATASET OVERVIEW) Tj
+T*
+T*
+T*
+(The synthetic dataset contains 30,000 observations and 20 variables, including borrower) Tj
+T*
+(demographics, mobile-money activity, loan characteristics, and the binary default target. The) Tj
+T*
+(overall default rate is 15.59%, indicating a class-imbalanced prediction problem.) Tj
+T*
+T*
+(The main outputs for this chapter are stored in:) Tj
+T*
+(? `results/tables/synthetic_overall_default_rate.csv`) Tj
+T*
+(? `results/tables/synthetic_default_by_employment_status.csv`) Tj
+T*
+(? `results/tables/synthetic_default_by_county.csv`) Tj
+T*
+(? `results/tables/synthetic_default_by_previous_default.csv`) Tj
+T*
+(? `results/tables/synthetic_default_by_num_active_digital_loans.csv`) Tj
+T*
+(? `results/tables/synthetic_default_by_late_payments_12m.csv`) Tj
+T*
+(? `results/tables/synthetic_numeric_summary_by_default.csv`) Tj
+T*
+(? `results/tables/synthetic_correlation_with_default.csv`) Tj
+T*
+(? `results/tables/synthetic_model_comparison_results.csv`) Tj
+T*
+(? `results/tables/synthetic_feature_importance.csv`) Tj
+T*
+T*
+(Supporting visualisations are stored in `results/figures/`.) Tj
+T*
+T*
+(4.3 DESCRIPTIVE ANALYSIS FOR OBJECTIVE 1) Tj
+T*
+T*
+T*
+(4.3.1 Overall Default Rate) Tj
+T*
+T*
+(The default rate is 15.59% across the synthetic dataset. This confirms the need for) Tj
+T*
+(imbalance-aware modelling strategies such as SMOTE and class-sensitive evaluation metrics.) Tj
+T*
+T*
+(4.3.2 Default by Employment Status) Tj
+T*
+T*
+(Employment status is associated with noticeably different default rates:) Tj
+T*
+T*
+(? Casual: 21.98%) Tj
+T*
+(? Unemployed: 21.28%) Tj
+T*
+(? Self-Employed: 13.98%) Tj
+T*
+(? Employed: 12.12%) Tj
+T*
+T*
+(The pattern suggests that less stable income categories are associated with higher default risk) Tj
+T*
+(in the synthetic data. This is consistent with the intuition that repayment capacity is more) Tj
+T*
+(fragile when income is irregular or uncertain.) Tj
+T*
+T*
+(4.3.3 Default by County) Tj
+T*
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R >> >> /Contents 4 0 R >>
+endobj
+6 0 obj
+<< /Length 2384 >>
+stream
+BT
+/F1 10 Tf
+50 791.89 Td
+(County-level default rates vary moderately across the dataset. The highest rates among the) Tj
+T*
+(observed county groups include:) Tj
+T*
+T*
+(? Nakuru: 16.77%) Tj
+T*
+(? Kisii: 16.09%) Tj
+T*
+(? Uasin Gishu: 15.99%) Tj
+T*
+(? Nairobi: 15.72%) Tj
+T*
+T*
+(The differences are not extreme, but they still indicate geographical variation in the) Tj
+T*
+(synthetic sample. In the context of this study, county acts as a proxy for location-specific) Tj
+T*
+(differences in economic activity and financial behaviour.) Tj
+T*
+T*
+(4.3.4 Default by Previous Default) Tj
+T*
+T*
+(Borrowers with a previous default record show a much higher default rate:) Tj
+T*
+T*
+(? Previous default = 0: 11.54%) Tj
+T*
+(? Previous default = 1: 34.87%) Tj
+T*
+T*
+(This is one of the strongest descriptive signals in the dataset. It indicates that past) Tj
+T*
+(repayment behaviour is highly informative for future default risk.) Tj
+T*
+T*
+(4.3.5 Default by Number of Active Digital Loans) Tj
+T*
+T*
+(The number of active digital loans shows a strong monotonic relationship with default:) Tj
+T*
+T*
+(? 0 active loans: 8.75%) Tj
+T*
+(? 1 active loan: 13.05%) Tj
+T*
+(? 2 active loans: 19.03%) Tj
+T*
+(? 3 active loans: 25.21%) Tj
+T*
+(? 4 active loans: 31.14%) Tj
+T*
+(? 5 active loans: 46.08%) Tj
+T*
+(? 6 active loans: 46.25%) Tj
+T*
+(? 7 active loans: 47.06%) Tj
+T*
+T*
+(This pattern suggests that growing loan burden is associated with higher default probability.) Tj
+T*
+(It also supports the inclusion of debt pressure measures in the modelling stage.) Tj
+T*
+T*
+(4.3.6 Default by Late Payments) Tj
+T*
+T*
+(Late payments over the previous 12 months are also strongly associated with default:) Tj
+T*
+T*
+(? 0 late payments: 9.13%) Tj
+T*
+(? 1 late payment: 13.70%) Tj
+T*
+(? 2 late payments: 19.43%) Tj
+T*
+(? 3 late payments: 24.75%) Tj
+T*
+(? 4 late payments: 33.58%) Tj
+T*
+(? 5 late payments: 42.56%) Tj
+T*
+(? 6 late payments: 53.92%) Tj
+T*
+T*
+(This is another strong risk signal and one of the most interpretable indicators of repayment) Tj
+T*
+(stress.) Tj
+T*
+T*
+(4.3.7 Numerical Relationship with Default) Tj
+T*
+T*
+(The summary statistics show that the default group differs from the non-default group in) Tj
+T*
+(several important ways:) Tj
+T*
+T*
+(? Monthly income is lower for defaulters.) Tj
+T*
+(? Income volatility is higher for defaulters.) Tj
+T*
+(? Loan amount is slightly higher for defaulters.) Tj
+ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R >> >> /Contents 6 0 R >>
+endobj
+8 0 obj
+<< /Length 2715 >>
+stream
+BT
+/F1 10 Tf
+50 791.89 Td
+(? Loan-to-income ratio is higher for defaulters.) Tj
+T*
+(? Wallet balance is lower for defaulters.) Tj
+T*
+(? Mobile-money transaction count is slightly lower for defaulters.) Tj
+T*
+T*
+(The class-level means indicate that defaulters are more financially pressured and less buffered) Tj
+T*
+(by liquid balances.) Tj
+T*
+T*
+(4.3.8 Correlation with Default) Tj
+T*
+T*
+(The strongest observed correlations with the binary default outcome are:) Tj
+T*
+T*
+(? income_volatility_index: 0.1365) Tj
+T*
+(? loan_to_income_ratio: 0.1198) Tj
+T*
+(? monthly_income_kes: -0.0937) Tj
+T*
+(? wallet_balance_avg_kes: -0.0661) Tj
+T*
+(? mobile_money_txn_count_30d: -0.0601) Tj
+T*
+(? loan_amount_kes: 0.0307) Tj
+T*
+(? age: -0.0005) Tj
+T*
+T*
+(The direction of these relationships suggests that unstable income, high relative borrowing) Tj
+T*
+(burden, and weaker liquidity are associated with greater default risk in the synthetic dataset.) Tj
+T*
+T*
+(4.4 MODEL DEVELOPMENT AND PERFORMANCE) Tj
+T*
+T*
+T*
+(The four required models were trained and evaluated using a leakage-aware pipeline with:) Tj
+T*
+(? stratified train/test splitting,) Tj
+T*
+(? preprocessing inside the training pipeline,) Tj
+T*
+(? SMOTE applied only within training,) Tj
+T*
+(? ROC-AUC-based hyperparameter tuning,) Tj
+T*
+(? evaluation on an untouched test set.) Tj
+T*
+T*
+(The observed holdout results are summarised below.) Tj
+T*
+T*
+(4.4.1 Model Comparison) Tj
+T*
+T*
+(Model | Accuracy | Precision | Recall | F1-Score | ROC-AUC) Tj
+T*
+(Logistic Regression | 0.8137 | 0.3935 | 0.3630 | 0.3777 | 0.7219) Tj
+T*
+(Random Forest | 0.8676 | 0.7235 | 0.2428 | 0.3635 | 0.8098) Tj
+T*
+(XGBoost | 0.8479 | 0.5474 | 0.1323 | 0.2132 | 0.7275) Tj
+T*
+(Artificial Neural Network | 0.8204 | 0.4127 | 0.3622 | 0.3858 | 0.7368) Tj
+T*
+T*
+T*
+(Random Forest produced the highest accuracy, precision, and ROC-AUC. Logistic Regression and) Tj
+T*
+(the Artificial Neural Network produced better recall than Random Forest and XGBoost, which is) Tj
+T*
+(important in default prediction because missing risky borrowers can be costly. XGBoost had) Tj
+T*
+(comparatively low recall in this run.) Tj
+T*
+T*
+(4.4.2 Confusion Matrix Interpretation) Tj
+T*
+T*
+(The confusion matrices confirm the trade-off between identifying default cases and avoiding) Tj
+T*
+(false positives.) Tj
+T*
+T*
+(Model | TN | FP | FN | TP) Tj
+T*
+(Logistic Regression | 1,514,352 | 174,226 | 198,367 | 113,055) Tj
+T*
+(Random Forest | 1,659,678 | 28,900 | 235,820 | 75,602) Tj
+T*
+(XGBoost | 1,654,501 | 34,077 | 270,207 | 41,215) Tj
+T*
+(Artificial Neural Network | 1,528,061 | 160,517 | 198,632 | 112,790) Tj
+T*
+T*
+T*
+(Random Forest is conservative and reduces false positives, but it misses more defaults than) Tj
+ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R >> >> /Contents 8 0 R >>
+endobj
+10 0 obj
+<< /Length 3026 >>
+stream
+BT
+/F1 10 Tf
+50 791.89 Td
+(Logistic Regression or the Neural Network. Logistic Regression and the Neural Network identify) Tj
+T*
+(more defaults, which may be preferable when the lender wants better risk coverage.) Tj
+T*
+T*
+(4.4.3 ROC Curves) Tj
+T*
+T*
+(The ROC curves indicate that Random Forest achieved the best overall discrimination between) Tj
+T*
+(default and non-default cases. Logistic Regression, XGBoost, and the Artificial Neural Network) Tj
+T*
+(also performed well, but none clearly surpassed Random Forest in ROC-AUC on this run.) Tj
+T*
+T*
+(4.5 FEATURE IMPORTANCE AND MODEL EXPLAINABILITY) Tj
+T*
+T*
+T*
+(The feature-importance outputs show that repayment history and debt pressure dominate the) Tj
+T*
+(prediction task.) Tj
+T*
+T*
+(Across models, the most important predictors include:) Tj
+T*
+(? previous_default) Tj
+T*
+(? late_payments_12m) Tj
+T*
+(? num_active_digital_loans) Tj
+T*
+(? income_volatility_index) Tj
+T*
+(? loan_to_income_ratio) Tj
+T*
+(? loan_pressure_index) Tj
+T*
+(? interest_rate_pct) Tj
+T*
+(? employment_status) Tj
+T*
+T*
+(The logistic regression coefficients show that previous default, income volatility, late) Tj
+T*
+(payments, and unemployment are strongly associated with higher predicted risk. By contrast,) Tj
+T*
+(employment, higher wallet buffer, and stronger mobile-money liquidity are associated with lower) Tj
+T*
+(predicted risk in the fitted model.) Tj
+T*
+T*
+(This result is consistent with the descriptive findings and indicates that the models are) Tj
+T*
+(capturing a coherent risk structure rather than arbitrary patterns.) Tj
+T*
+T*
+(4.6 DISCUSSION OF FINDINGS) Tj
+T*
+T*
+T*
+(The results support Objective 1 by showing that loan default is associated with borrower) Tj
+T*
+(stability, past repayment behaviour, loan burden, and transaction regularity. The strongest) Tj
+T*
+(descriptive patterns are the links between default and:) Tj
+T*
+(? prior default history,) Tj
+T*
+(? late payments,) Tj
+T*
+(? number of active digital loans,) Tj
+T*
+(? higher loan-to-income ratio,) Tj
+T*
+(? lower income and wallet balance,) Tj
+T*
+(? higher income volatility.) Tj
+T*
+T*
+(For Objective 2, all four requested machine-learning models were implemented and evaluated) Tj
+T*
+(successfully. For Objective 3, the explainability outputs point to a small set of recurring) Tj
+T*
+(predictors that repeatedly dominate across model families. For Objective 4, the models were) Tj
+T*
+(compared using Accuracy, Precision, Recall, F1-score, ROC-AUC, and confusion matrices.) Tj
+T*
+T*
+(In practical terms, the best model depends on the lender?s objective:) Tj
+T*
+(? Random Forest is strongest on overall ranking performance and precision.) Tj
+T*
+(? Logistic Regression and the Neural Network provide stronger recall.) Tj
+T*
+(? XGBoost is competitive but less balanced in this run.) Tj
+T*
+T*
+(4.7 CHAPTER SUMMARY) Tj
+T*
+T*
+T*
+(This chapter showed that the synthetic mobile-lending dataset contains meaningful and) Tj
+T*
+(interpretable default patterns. The evidence suggests that repayment history, loan burden, and) Tj
+ET
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R >> >> /Contents 10 0 R >>
+endobj
+12 0 obj
+<< /Length 403 >>
+stream
+BT
+/F1 10 Tf
+50 791.89 Td
+(transaction behaviour are the most important predictors of default risk. The model comparison) Tj
+T*
+(also confirmed that the four required algorithms were implemented correctly and that the) Tj
+T*
+(evaluation metrics were generated as required.) Tj
+T*
+T*
+(The next chapter presents the conclusion, recommendations, limitations, and directions for) Tj
+T*
+(further work.) Tj
+ET
+endstream
+endobj
+13 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R >> >> /Contents 12 0 R >>
+endobj
+xref
+0 14
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000147 00000 n 
+0000000217 00000 n 
+0000003160 00000 n 
+0000003292 00000 n 
+0000005728 00000 n 
+0000005860 00000 n 
+0000008627 00000 n 
+0000008759 00000 n 
+0000011838 00000 n 
+0000011972 00000 n 
+0000012427 00000 n 
+trailer
+<< /Size 14 /Root 1 0 R >>
+startxref
+12561
+%%EOF

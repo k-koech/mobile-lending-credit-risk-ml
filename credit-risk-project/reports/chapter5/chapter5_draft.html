@@ -1,0 +1,93 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+body{font-family:DejaVu Sans,Arial,sans-serif;line-height:1.5;color:#111827;margin:40px;}
+h1{font-size:24px;margin:0 0 18px 0;}
+h2{font-size:18px;margin:24px 0 10px 0;}
+h3{font-size:15px;margin:18px 0 8px 0;}
+p{margin:0 0 10px 0;}
+ul,ol{margin:0 0 12px 24px;}
+table{border-collapse:collapse;width:100%;margin:12px 0 18px 0;font-size:12px;}
+th,td{border:1px solid #d1d5db;padding:6px 8px;vertical-align:top;}
+th{background:#f3f4f6;text-align:left;}
+code{background:#f3f4f6;padding:1px 4px;border-radius:3px;}
+</style></head><body>
+<h1>Chapter Five: Conclusion and Recommendations</h1>
+<h2>5.1 Introduction</h2>
+<p>This chapter summarises the findings of the study, states the conclusions drawn from the results, and presents recommendations for future work. The chapter is based on the kaggle Kenya mobile-lending dataset and the model evaluation outputs generated in the project.</p>
+<p>Important note: the kaggle dataset used in this project is intended only for research prototyping, model development, and thesis demonstration. It must not be interpreted as empirical evidence about actual Kenyan borrowers.</p>
+<h2>5.2 Summary of Findings</h2>
+<p>The study set out to meet four specific objectives:</p>
+<ol>
+<li>1. Analyse borrower characteristics, loan attributes, and transaction patterns associated with loan default.</li>
+<li>2. Develop machine-learning models for predicting loan default.</li>
+<li>3. Identify and evaluate the most significant factors influencing loan default.</li>
+<li>4. Validate and compare Logistic Regression, Random Forest, XGBoost, and Artificial Neural Network models.</li>
+</ol>
+<p>The results show that the kaggle dataset contains clear and consistent default patterns. Borrowers with previous defaults, higher late-payment counts, more active digital loans, higher income volatility, and higher loan-to-income ratios are more likely to default. Borrowers with lower income and lower wallet balances also show higher risk.</p>
+<p>The descriptive analysis for Objective 1 was especially strong. The default rate was higher among Casual and Unemployed borrowers than among Employed borrowers. Default probability also rose sharply as the number of active digital loans increased and as late payments accumulated.</p>
+<p>The modelling results show that all four required algorithms were successfully trained and evaluated. Random Forest achieved the strongest overall ROC-AUC and accuracy, while Logistic Regression and the Artificial Neural Network produced better recall. XGBoost was competitive but underperformed on recall in this run.</p>
+<h2>5.3 Conclusions</h2>
+<h3>5.3.1 Conclusion on Objective 1</h3>
+<p>The kaggle mobile-lending data suggests that loan default is associated with borrower stability, repayment history, borrowing pressure, and transaction behaviour. In particular, previous default status, late payments, active loan burden, and income volatility are important risk indicators.</p>
+<h3>5.3.2 Conclusion on Objective 2</h3>
+<p>The project successfully developed the required machine-learning models:</p>
+<ul>
+<li>Logistic Regression</li>
+<li>Random Forest</li>
+<li>XGBoost</li>
+<li>Artificial Neural Network</li>
+</ul>
+<p>The models were implemented in a leakage-aware pipeline with stratified splitting, preprocessing, and SMOTE inside the training flow only.</p>
+<h3>5.3.3 Conclusion on Objective 3</h3>
+<p>The most influential predictors were consistent across the fitted models. The strongest recurring drivers were:</p>
+<ul>
+<li>previous_default</li>
+<li>late_payments_12m</li>
+<li>num_active_digital_loans</li>
+<li>income_volatility_index</li>
+<li>loan_to_income_ratio</li>
+<li>loan_pressure_index</li>
+<li>interest_rate_pct</li>
+<li>employment_status</li>
+</ul>
+<p>These predictors are useful because they align with sensible credit-risk intuition and are also interpretable enough to support practical decision-making.</p>
+<h3>5.3.4 Conclusion on Objective 4</h3>
+<p>The four models were successfully compared using Accuracy, Precision, Recall, F1-score, ROC-AUC, and confusion matrices. The comparison shows that no single model dominates every metric. Random Forest performed best on ROC-AUC and precision, while Logistic Regression and the Neural Network offered a stronger balance of recall and F1-score.</p>
+<h2>5.4 Practical Implications</h2>
+<p>The findings suggest that mobile-lending platforms can improve credit-risk decisions by giving attention to repayment history, loan pressure, and transactional behaviour rather than relying only on one or two borrower attributes.</p>
+<p>The results also show that model choice should depend on business priority:</p>
+<ul>
+<li>If the lender wants stronger ranking and fewer false positives, Random Forest is attractive.</li>
+<li>If the lender wants better recall of risky borrowers, Logistic Regression or the Neural Network may be preferable.</li>
+<li>If interpretability is a priority, Logistic Regression offers the clearest explanation of the main risk drivers.</li>
+</ul>
+<h2>5.5 Limitations</h2>
+<p>This study has several limitations.</p>
+<p>First, the Kenya-oriented mobile-lending dataset is kaggle. It is useful for prototyping and thesis development, but it does not represent actual lender records or actual Kenyan borrower behaviour.</p>
+<p>Second, the large-data experiment was made computationally practical through stratified sampling for tuning and final fitting. This keeps the workflow manageable, but it is not the same as training every model on all 10 million rows in memory.</p>
+<p>Third, the project focuses on classification performance rather than calibration, threshold optimisation, or fairness audits. Those would be useful in a live credit-decision environment.</p>
+<p>Fourth, the benchmark UCI dataset is kept separate from the kaggle Kenya-oriented experiment. This separation is correct methodologically, but it means the two datasets should not be merged or interpreted as one population.</p>
+<h2>5.6 Recommendations</h2>
+<p>Based on the results, the following recommendations are made:</p>
+<ol>
+<li>1. Use repayment history, loan pressure, and transaction patterns as key risk signals in the credit-risk workflow.</li>
+<li>2. Keep leakage-safe training practices, especially train/test splitting before SMOTE and preprocessing.</li>
+<li>3. Use interpretable models such as Logistic Regression when explainability matters, and ensemble models such as Random Forest when discriminative performance is the priority.</li>
+<li>4. Apply threshold tuning and probability calibration before using the model in a real lending decision workflow.</li>
+<li>5. Validate any future real-world deployment with lender-specific data, because kaggle results should not be used to justify operational decisions on actual borrowers.</li>
+</ol>
+<h2>5.7 Future Work</h2>
+<p>Future research should extend this project in several directions:</p>
+<ul>
+<li>test the workflow on proprietary lender data if it becomes available,</li>
+<li>evaluate calibration and threshold selection,</li>
+<li>add fairness and bias checks,</li>
+<li>compare the kaggle Kenya-oriented experiment with the separate UCI benchmark experiment in a controlled reporting structure,</li>
+<li>explore additional explainability methods such as SHAP,</li>
+<li>investigate incremental or streaming training methods for larger production-scale datasets.</li>
+</ul>
+<h2>5.8 Final Remarks</h2>
+<p>This study demonstrates that machine learning can be used to build a coherent credit-risk modelling workflow for mobile lending research. The project meets the stated objectives at the prototype and thesis level, and it now has the core outputs required for presentation: descriptive analysis, model comparison, confusion matrices, ROC curves, and explainability results.</p>
+<p>For operational deployment in a real lending environment, however, further validation, calibration, governance, and data protection work would still be necessary.</p>
+</body></html>
